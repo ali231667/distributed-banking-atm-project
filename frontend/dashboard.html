@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account overview - Distributed Bank</title>
+  <meta name="theme-color" content="#F5F6F8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="bank-shell">
+  <aside class="bank-sidebar" aria-label="Account navigation">
+    <div class="bank-heading">
+      <div class="bank-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M3 9h18M5 9v8m4-8v8m6-8v8m4-8v8M3 20h18M12 3l9 4H3l9-4Z"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Distributed Bank</h1>
+        <p>Online banking</p>
+      </div>
+    </div>
+
+    <nav class="side-nav" aria-label="Banking actions">
+      <button type="button" class="active" data-action="overview">Overview</button>
+      <button type="button" data-action="deposit">Deposit</button>
+      <button type="button" data-action="withdraw">Withdraw</button>
+      <button type="button" data-action="transfer">Transfer</button>
+      <button type="button" data-action="statement">Statement</button>
+      <button type="button" class="sign-out" id="logoutBtn">Sign out</button>
+    </nav>
+  </aside>
+
+  <section class="bank-main">
+    <header class="top-bar">
+      <div class="top-bar-title">Account overview</div>
+      <div class="holder-meta">
+        <span>Account holder <strong id="who">Customer</strong></span>
+        <span>Account <strong id="acct">----</strong></span>
+        <span class="holder-atm" id="atm">ATM</span>
+      </div>
+    </header>
+
+    <div class="dashboard-content">
+      <div id="globalMsg" class="alert-banner" role="alert"></div>
+
+      <section class="balance-card" aria-label="Available balance">
+        <div>
+          <span class="balance-label">Available balance</span>
+          <span id="balance">Rs. 0</span>
+          <span id="refreshStatus" class="balance-label">PKR</span>
+        </div>
+        <button id="refreshBtn" type="button" class="secondary-button">Refresh balance</button>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="action-panel" aria-label="Transaction action">
+          <h2 class="section-title" id="actionTitle">Overview</h2>
+
+          <div class="action-view active" data-view="overview">
+            <div class="overview-view">
+              Account activity
+              <strong>Available services</strong>
+              Deposits, withdrawals, transfers and statements
+            </div>
+          </div>
+
+          <!-- Existing form IDs and amount field names are preserved. -->
+          <div class="action-view" data-view="deposit">
+            <form id="depositForm" novalidate>
+              <div class="form-field">
+                <label for="depositAmount">Deposit amount</label>
+                <input id="depositAmount" name="amount" inputmode="numeric" placeholder="Enter amount" autocomplete="off">
+              </div>
+              <button class="primary-button" type="submit">Confirm deposit</button>
+            </form>
+          </div>
+
+          <div class="action-view" data-view="withdraw">
+            <form id="withdrawForm" novalidate>
+              <div class="form-field">
+                <label for="withdrawAmount">Withdraw amount</label>
+                <input id="withdrawAmount" name="amount" inputmode="numeric" placeholder="Enter amount" autocomplete="off">
+              </div>
+              <button class="primary-button" type="submit">Confirm withdrawal</button>
+            </form>
+          </div>
+
+          <div class="action-view" data-view="transfer">
+            <form id="transferForm" novalidate>
+              <div class="form-field">
+                <label for="transferDestination">Destination account</label>
+                <input id="transferDestination" name="dest" inputmode="numeric" placeholder="Enter account number" autocomplete="off">
+              </div>
+              <div class="form-field">
+                <label for="transferAmount">Transfer amount</label>
+                <input id="transferAmount" name="amount" inputmode="numeric" placeholder="Enter amount" autocomplete="off">
+              </div>
+              <button class="primary-button" type="submit">Confirm transfer</button>
+            </form>
+          </div>
+
+          <div class="action-view" data-view="statement">
+            <div class="overview-view">
+              Recent statement
+              <strong>Last 10 account entries</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="transactions-panel" aria-label="Recent transactions">
+          <h2 class="section-title">Recent transactions</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>ATM</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th>Result</th>
+                  <th>Balance</th>
+                </tr>
+              </thead>
+              <tbody id="stmtBody">
+                <tr><td colspan="6">Loading transactions...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/app.js"></script>
+<script src="js/dashboard.js?v=2"></script>
+</body>
+</html>
